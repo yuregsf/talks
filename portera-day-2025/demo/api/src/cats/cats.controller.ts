@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Delete, Body, Param, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Delete,
+  Body,
+  Param,
+  UseGuards,
+} from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { CatsService } from './cats.service';
 import { Cat } from '../entities/cat.entity';
@@ -22,5 +30,10 @@ export class CatsController {
   @UseGuards(AuthGuard('jwt'))
   remove(@Param('id') id: string): Promise<void> {
     return this.catsService.remove(+id);
+  }
+
+  @Get('latest')
+  getLatestCat() {
+    return 'Hello World!';
   }
 }
